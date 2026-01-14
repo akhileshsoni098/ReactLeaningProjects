@@ -1,55 +1,31 @@
-/* import React from "react";
+import { useEffect, useState } from "react";
+import API from "./APIService";
 import Card from "./components/Card";
-import ListofUserNames from "./components/ListofUserNames";
 
-const array = [
-  {
-    id: 1,
-    name: "Akhil Soni",
-    city: "Jaipur",
-    age: 27,
-    profession: "Frontend Developer",
-    profilePhoto: "https://randomuser.me/api/portraits/men/32.jpg",
-  },
-  {
-    id: 2,
-    name: "Riya Sharma",
-    city: "Delhi",
-    age: 25,
-    profession: "UI/UX Designer",
-    profilePhoto: "https://randomuser.me/api/portraits/women/44.jpg",
-  },
-  {
-    id: 3,
-    name: "Mohit Verma",
-    city: "Bangalore",
-    age: 29,
-    profession: "Full Stack Developer",
-    profilePhoto: "https://randomuser.me/api/portraits/men/65.jpg",
-  },
-  {
-    id: 4,
-    name: "Neha Patel",
-    city: "Ahmedabad",
-    age: 26,
-    profession: "Product Manager",
-    profilePhoto: "https://randomuser.me/api/portraits/women/12.jpg",
-  },
-  {
-    id: 5,
-    name: "Arjun Mehta",
-    city: "Mumbai",
-    age: 31,
-    profession: "AI Engineer",
-    profilePhoto: "https://randomuser.me/api/portraits/men/18.jpg",
-  },
-];
-
+//============= API Call On button Click ===========
+/* 
 const App = () => {
+  const [data, setData] = useState([]);
+
+  const pictureData = async () => {
+    // const data = await API.get("/v2/list");
+    const data = await API.get("/v2/list?page=2&limit=2");
+    // console.log(data.data);
+    setData(data.data);
+  };
+
+
   return (
     <div className="p-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      {array.map((user) => (
-        <Card key={user.id} user={user} />
+      <button
+        className="bg-amber-900 inline-block mt-16 p-0.5"
+        onClick={pictureData}
+      >
+        Click Me
+      </button>
+
+      {data.map((proccesed) => (
+        <Card key={proccesed.id} data={proccesed} />
       ))}
     </div>
   );
@@ -58,16 +34,24 @@ const App = () => {
 export default App;
  */
 
-// above code is also related with props passing now trying drilling
-
-import React from "react";
-import Parent from "./components/Parent";
+//  use Effect on refresh API Call
 
 const App = () => {
-  const name = "Akhilesh";
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await API.get("/v2/list?page=2&limit=30");
+      setData(res.data);
+    };
+    fetchData();
+  }, []);
+
   return (
-    <div>
-      <Parent name={name} />
+    <div className="p-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {data.map((proccesed) => (
+        <Card key={proccesed.id} data={proccesed} />
+      ))}
     </div>
   );
 };
